@@ -1,6 +1,6 @@
 import { useForm } from "react-hook-form";
 import type { EmiParams } from "../../types/emiParams";
-import { yupResolver } from "@hookform/resolvers/yup/src/yup.js";
+import { yupResolver } from "@hookform/resolvers/yup";
 import { emiValidationSchema } from "../../validation/emiParamSchema";
 import AppInput from "../../components/common/AppInput";
 import { useState } from "react";
