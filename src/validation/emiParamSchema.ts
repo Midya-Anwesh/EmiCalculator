@@ -13,10 +13,14 @@ import {
   typeErrorMsg,
 } from "../constants/messages";
 
+const emptyToUndefined = (value: unknown, originalValue: unknown) =>
+  originalValue === "" || originalValue == null ? undefined : value;
+
 export const emiValidationSchema: yup.ObjectSchema<EmiParams> = yup
   .object({
     loanAmount: yup
       .number()
+      .transform(emptyToUndefined)
       .typeError(typeErrorMsg("number", "Loan Amount"))
       .required(emptyMsg("Loan Amount"))
       .min(LOAN_AMOUNT.min, minErrorMsg(LOAN_AMOUNT.min, "Loan Amount"))
@@ -24,6 +28,7 @@ export const emiValidationSchema: yup.ObjectSchema<EmiParams> = yup
 
     rateOfInterest: yup
       .number()
+      .transform(emptyToUndefined)
       .typeError(typeErrorMsg("number", "Rate of Interest"))
       .required(emptyMsg("Rate of Interest"))
       .min(
@@ -37,6 +42,7 @@ export const emiValidationSchema: yup.ObjectSchema<EmiParams> = yup
 
     tenureYear: yup
       .number()
+      .transform(emptyToUndefined)
       .typeError(typeErrorMsg("number", "Tenure Years"))
       .integer(typeErrorMsg("integer", "Tenure Years"))
       .min(TENURE_YEARS.min, minErrorMsg(TENURE_YEARS.min, "Tenure Years"))
@@ -45,6 +51,7 @@ export const emiValidationSchema: yup.ObjectSchema<EmiParams> = yup
 
     tenureMonths: yup
       .number()
+      .transform(emptyToUndefined)
       .typeError(typeErrorMsg("number", "Tenure Months"))
       .integer(typeErrorMsg("integer", "Tenure Months"))
       .min(TENURE_MONTHS.min, minErrorMsg(TENURE_MONTHS.min, "Tenure Months"))
